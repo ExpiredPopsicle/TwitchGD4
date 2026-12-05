@@ -361,7 +361,7 @@ func fetch_image_async(cache_id : String, image_url : String):
 		extension = ".gif"
 
 	# Check JPG magic number.
-	if results[3].slice(0, 8) == PackedByteArray([0xff, 0xd8, 0xff]):
+	if results[3].slice(0, 3) == PackedByteArray([0xff, 0xd8, 0xff]):
 		extension = ".jpg"
 
 	var image_output_path : String = config_root.path_join(images_cache_path).path_join(cache_id + extension)
